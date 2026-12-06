@@ -17,18 +17,37 @@ I build measurement systems for the human body. That usually means the whole sta
 
 Right now I'm a senior at Wisconsin doing bioinstrumentation and medical devices, working part-time in QA/QC and commissioning engineering, and shipping small iOS apps on the side to keep the software half sharp.
 
-**Currently:** senior capstone design · Medical Instrumentation · Electronic Circuits I
+**Fall 2026:** built a Bluetooth stethoscope for a UW Pediatrics client (capstone) and an EEG + skin conductance stress headband (Medical Instrumentation)
 
 ---
 
 ## Featured work
 
-### 🫀 OpenSteth — low-cost remote stethoscope *(senior capstone, in progress)*
-`ESP32-S3` · `ESP-IDF` · `Embedded C` · `BLE` · `Swift/SwiftUI` · `Python / DSP`
+### 🫀 Remote Stethoscope + AuscultIQ — $20 Bluetooth stethoscope *(senior capstone, UW Pediatrics client)*
+`Nordic nRF54LM20A` · `Zephyr RTOS` · `C++` · `BLE` · `Swift/SwiftUI` · `DSP`
 
-Telehealth gives clinicians video and voice but no heart or lung sounds, and electronic stethoscopes cost $150–500 and are built to be reused, which rules them out wherever infection control wants something disposable. OpenSteth is a capstone project for a UW Pediatrics client: an inexpensive auscultation device whose patient-contacting part can be thrown away.
+Telehealth visits drop the heart and lung exam, and digital stethoscopes cost $259–$499 and are sealed devices that must be disinfected between patients. Our six-person team built a stethoscope with a disposable 3D-printed patient-contact shell and reusable electronics, to a $20 ceiling. I owned the firmware, the Bluetooth protocol, and the app.
 
-Two MEMS microphones on an ESP32-S3: one on the chest and one listening to the room, so ambient noise can be subtracted before the heart sounds go out over BLE to a SwiftUI app. A bench firmware build streams both raw channels over USB so the noise-cancellation pipeline can be tuned in Python against real recordings.
+- **Firmware:** a portable C++ signal core (gain, contact detection, NLMS ambient-noise cancelling, packetizing) unit-tested on a laptop, ported from ESP32 to a battery-powered **nRF54LM20A on Zephyr** with nPM1300 power management, app-controlled sleep/wake, and adaptive transmit power. Traced weak heart sounds to a 157 Hz high-pass hidden in the chip's PDM decimator that the vendor drivers never set; fixing it raised 5–100 Hz content 15–20 dB
+- **Protocol:** 8 kHz/16-bit audio sized to 128 kbit/s, sequence-numbered packets, and an encrypted, bonded link (LE Secure Connections) on every characteristic
+- **AuscultIQ app:** live waveform, guided chest placement, heart-sound segmentation with an HSMM trained on the CirCor dataset, log-MMSE noise suppression, 120 unit tests, and a simulator that ran the whole chain before hardware existed
+- **Tested:** 0.05% packet loss at 3 m line of sight; chestpiece SNR 16–34 dB across 71–1,810 Hz with ≤ 1.1 dB trial-to-trial variation
+
+*Source private (team and client project); available on request.*
+
+---
+
+### 🧠 EEG + Skin Conductance Stress Biofeedback Headband
+`Analog front end` · `LTspice` · `Raspberry Pi Pico 2` · `Embedded C`
+
+Frontal EEG and skin conductance both change with stress. This headband reads **both through one electrode pair** by injecting a 1.66 µA, 1 kHz constant-current carrier: filters split the 0.5–40 Hz EEG from the 1 kHz skin-impedance signal. Built with Mason Hanneman for Medical Instrumentation.
+
+- **9-amplifier analog front end** (LT1920 in-amp, Howland current pumps, Sallen-Key and multiple-feedback filters, level shifters) with 0.73 µV resolution at the electrodes
+- **Met all six design specs in LTspice:** 2,067 V/V EEG gain, 0.52–42 Hz passband, 83 dB carrier rejection, ±2.2% skin-impedance accuracy over 5–100 kΩ
+- **Pico 2 firmware in C:** 8 kHz interrupt-driven sampling, carrier demodulation, alpha/beta band power, and a z-scored stress index that drives a biofeedback LED; DSP unit-tested on the host
+- Bench results, what fell short (CMRR), and the fixes are written up in the repo
+
+Code, schematics, and write-up: [`eeg-gsr-stress-headband`](https://github.com/wcflewelling/eeg-gsr-stress-headband)
 
 ---
 
@@ -110,7 +129,7 @@ Python image-analysis pipelines for optical metabolic imaging; quantified NADH/F
 ## Toolbox
 
 **Languages** Python · Swift/SwiftUI · C/C++ · MATLAB · Java
-**Embedded** Zephyr RTOS · Embedded C · BLE · Nordic nRF54L15 · PCB design (schematic → layout) · analog front-end &amp; filter design · DSP / signal conditioning
+**Embedded** Zephyr RTOS · Embedded C/C++ · BLE · Nordic nRF54L15/nRF54LM20A · Raspberry Pi Pico (RP2350) · ESP-IDF · PCB design (schematic → layout) · analog front-end &amp; filter design · DSP / signal conditioning
 **Platforms** Xcode · Firebase/Firestore · Cloudflare Workers · Git · LTSpice · SolidWorks · Onshape · 3D printing · MTS load-frame testing
 **Standards** ISO 13485 · FDA 21 CFR 820 · IEC 60601 · GMP · Design Controls · Verification &amp; Validation
 **Lab** Sterile organoid culture · PCR genotyping · gel electrophoresis · optical metabolic imaging
