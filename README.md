@@ -33,7 +33,7 @@ Telehealth visits drop the heart and lung exam, and digital stethoscopes cost $2
 - **AuscultIQ app:** live waveform, guided chest placement, heart-sound segmentation with an HSMM trained on the CirCor dataset, log-MMSE noise suppression, 120 unit tests, and a simulator that ran the whole chain before hardware existed
 - **Tested:** 0.05% packet loss at 3 m line of sight; chestpiece SNR 16–34 dB across 71–1,810 Hz with ≤ 1.1 dB trial-to-trial variation
 
-*Source private (team and client project); available on request.*
+*Source private.*
 
 ---
 
