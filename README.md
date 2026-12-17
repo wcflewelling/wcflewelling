@@ -17,13 +17,15 @@ I build measurement systems for the human body. That usually means the whole sta
 
 Right now I'm a senior at Wisconsin doing bioinstrumentation and medical devices, working part-time in QA/QC and commissioning engineering, and shipping small iOS apps on the side to keep the software half sharp.
 
-**Fall 2026:** built a Bluetooth stethoscope for a UW Pediatrics client (capstone) and an EEG + skin conductance stress headband (Medical Instrumentation)
+**Looking for:** full-time roles from summer 2027 in medical device quality and validation, commissioning, field clinical engineering, embedded systems for wearables, and life sciences consulting.
+
+**Fall 2026:** built a Bluetooth stethoscope for a UW Pediatrics client and an EEG + skin conductance stress headband
 
 ---
 
 ## Featured work
 
-### 🫀 Remote Stethoscope + AuscultIQ — $20 Bluetooth stethoscope *(senior capstone, UW Pediatrics client)*
+### 🫀 Remote Stethoscope + AuscultIQ — $20 Bluetooth stethoscope *(UW Pediatrics client)*
 `Nordic nRF54LM20A` · `Zephyr RTOS` · `C++` · `BLE` · `Swift/SwiftUI` · `DSP`
 
 Telehealth visits drop the heart and lung exam, and digital stethoscopes cost $259–$499 and are sealed devices that must be disinfected between patients. Our six-person team built a stethoscope with a disposable 3D-printed patient-contact shell and reusable electronics, to a $20 ceiling. I owned the firmware, the Bluetooth protocol, and the app.
@@ -40,7 +42,7 @@ Telehealth visits drop the heart and lung exam, and digital stethoscopes cost $2
 ### 🧠 EEG + Skin Conductance Stress Biofeedback Headband
 `Analog front end` · `LTspice` · `Raspberry Pi Pico 2` · `Embedded C`
 
-Frontal EEG and skin conductance both change with stress. This headband reads **both through one electrode pair** by injecting a 1.66 µA, 1 kHz constant-current carrier: filters split the 0.5–40 Hz EEG from the 1 kHz skin-impedance signal. Built with Mason Hanneman for Medical Instrumentation.
+Frontal EEG and skin conductance both change with stress. This headband reads **both through one electrode pair** by injecting a 1.66 µA, 1 kHz constant-current carrier: filters split the 0.5–40 Hz EEG from the 1 kHz skin-impedance signal. Two-person team; I designed the circuit and the firmware.
 
 - **9-amplifier analog front end** (LT1920 in-amp, Howland current pumps, Sallen-Key and multiple-feedback filters, level shifters) with 0.73 µV resolution at the electrodes
 - **Met all six design specs in LTspice:** 2,067 V/V EEG gain, 0.52–42 Hz passband, 83 dB carrier rejection, ±2.2% skin-impedance accuracy over 5–100 kΩ
@@ -115,8 +117,8 @@ A local MCP server exposing the macOS Photos library to AI assistants — nine t
 
 ## Experience
 
-**Apollo Mission Critical Engineering** — QA/QC & Cx Engineering Intern · *May 2026 – present*
-Commissioning across concurrent data center buildouts. Built a Python report-generation pipeline (Excel → Word) that cut weekly QA/QC status reporting from a multi-hour manual process to roughly one command, and scaled an inspection tracker from a 78-item pilot to a 4,185-line-item portfolio standard.
+**Apollo Mission Critical Engineering** — QA/QC Engineer (Co-op) · *Sep 2026 – present* · QA/QC Engineering Intern · *May – Aug 2026*
+QA/QC and commissioning across concurrent hyperscale data center builds. Built a Python report-generation pipeline (Excel → Word) that cut weekly QA/QC review time 80% (from a multi-hour manual process to roughly one command), and scaled an inspection tracker from a 78-item pilot to a 4,185-line-item portfolio standard.
 
 **ANI Pharmaceuticals** — Quality Engineering Intern · *Jun – Aug 2025*
 Defect inspection and root-cause analysis across 24,000+ Class II medical device kits in ISO 13485 cleanrooms. Built a batch traceability protocol that cut inspection review time 50%.
